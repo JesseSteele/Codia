@@ -1617,7 +1617,7 @@ echo $?
 grep foo grepme 1> /dev/null
 ```
 
-*The output was directed like `exec 1>&1`*
+*The output was directed to `/dev/null`, but the exit code persists...*
 
 | **150** :$
 
@@ -1625,17 +1625,25 @@ grep foo grepme 1> /dev/null
 echo $?
 ```
 
-*The `ls` output was from channel `&2`, send it to `/dev/null` so we don't see it...*
-
 | **151** :$
 
 ```console
 grep nothere grepme 2> /dev/null
 ```
 
-#### iii. Channel `&2` (`STDERR`); `exit 2` = `false`:
+*The output was from channel `&2`, sent to `/dev/null` so we didn't see it*
+
+*But, we can still see the exit code...*
 
 | **152** :$
+
+```console
+echo $?
+```
+
+#### iii. Channel `&2` (`STDERR`); `exit 2` = `false`:
+
+| **153** :$
 
 ```console
 grep foo nofile
@@ -1643,7 +1651,7 @@ grep foo nofile
 
 *The output was directed like `exec 2>&2`*
 
-| **153** :$
+| **154** :$
 
 ```console
 echo $?
@@ -1651,13 +1659,13 @@ echo $?
 
 *Send channel `&2` to `/dev/null` so we don't see it...*
 
-| **144** :$
+| **155** :$
 
 ```console
 grep foo nofile 2> /dev/null
 ```
 
-| **155** :$
+| **156** :$
 
 ```console
 echo $?
